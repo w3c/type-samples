@@ -1,0 +1,26 @@
+name: Validate sample submission
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: validate-sample-${{ github.event.issue.number }}
+
+jobs:
+  validate:
+    if: contains(github.event.issue.labels.*.name, 'pending')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { reviewSample } = await import('${{ github.workspace }}/scripts/validate-sample.mjs')
+            await reviewSample(github, { ...context.repo, issue_number: context.issue.number })

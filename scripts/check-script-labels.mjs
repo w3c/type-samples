@@ -8,7 +8,7 @@ import vm from 'node:vm'
 const DEFAULT_REPOSITORY = 'w3c/type-samples'
 const FILTER_OPTIONS_URL = new URL('../index-data/filter-options.js', import.meta.url)
 
-export function getPageScriptCodes() {
+export function getPageFilters() {
 	const source = readFileSync(FILTER_OPTIONS_URL, 'utf8')
 	const context = {
 		document: {
@@ -17,7 +17,11 @@ export function getPageScriptCodes() {
 	}
 
 	vm.runInNewContext(source, context)
-	return new Set(context.typeSampleFilters.script.map((item) => item.value).filter(Boolean))
+	return context.typeSampleFilters
+}
+
+export function getPageScriptCodes(filters = getPageFilters()) {
+	return new Set(filters.script.map((item) => item.value).filter(Boolean))
 }
 
 export async function getGitHubScriptCodes(repository, token) {

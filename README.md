@@ -52,8 +52,8 @@ source: <description of the source of the image, and a link for online resources
 For example:
 ```
 ---
-tag: font-style Oblique-styled text leaning to the left.
-tag: abbreviation Heh with joining form and extended baseline in date.
+tag: fonts Oblique-styled text leaning to the left.
+tag: abbrev Heh with joining form and extended baseline in date.
 source: Asharq al Awsat, p1, 12 Dec 1994
 ---
 ```
@@ -63,6 +63,8 @@ There must be the same number of tag lines as there are index labels in the titl
 Descriptions should be short and succinct, like titles. They should indicate what the image illustrates.
 
 ### After submission
+
+GitHub checks issues labeled `pending` when they are opened, marked pending, edited or reopened. If the title, image or metadata needs correction, a bot posts a checklist. Edit the original issue to run the check again. The bot updates its comment when the format passes. A W3C staff member still review the image and source before adding index labels.
 
 You can add descriptive text in comments below, if really needed.  It's also helpful to provide a text transcription of the content in the image for those who want to create tests, so that they can copy and paste the text.
 
