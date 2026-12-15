@@ -8,31 +8,34 @@ Use the **[Visual Index](https://w3c.github.io/type-samples/)**, or just work di
 
 
 ## How to submit an image
-If you want to submit an image to the repo please raise an issue and follow these instructions. 
+Open a [Submit a sample issue](https://github.com/w3c/type-samples/issues/new?template=submit-a-sample.md) for each image. No pull request is needed.
 
 By submitting an image you indicate that you agree to be bound by the stipulations in [CONTRIBUTING.md](https://github.com/w3c/type-samples/blob/gh-pages/CONTRIBUTING.md). The repo is moderated.  If an image submission is accepted, the moderator will add the labels that make the issue visible in the index, but may edit the title and body text you provided before doing so.
 
 
 ### The issue title
-Should have the following structure:
+
+Replace the template title with the script and language tags, a colon, and one or more space-separated index labels.
+
 ```
-<script_tag> <lang_tag>: <index-label> [<more_index_labels>]
+<script_tag> <lang_tag>: <index_label> [<more_index_labels>]
 ```
 
-For example:
+For example, a Hebrew sample showing two features could have this title:
 
 ```
 hebr he: justification text_decoration
 ```
 
-- Script and language tags must conform to BCP47. Find tags at https://r12a.github.io/app-subtags/
-- There can be more than one, space-separated, index label. They must be one of the yellow labels at [https://github.com/w3c/type-samples/labels](https://github.com/w3c/type-samples/labels?q=i%3A) **without the i:**.
-
-A W3C staff member will check the submission, and if accepted will apply the appropriate GitHub labels.
+- Use the [BCP 47 subtag lookup](https://r12a.github.io/app-subtags/) to find the script (`hebr`) and language (`he`).
+- Choose [index labels](https://github.com/w3c/type-samples/labels?q=i%3A) and omit the `i:` prefix. Keep any underscores.
 
 
 ### The issue body
-Should start with an image. **There should only be one image per issue.** You should drag and drop the image into the issue, rather than point to it with a link.
+
+Replace the introductory paragraph with **one image**. Drag and drop the image into the issue so it appears above the metadata.
+
+Keep both lines of three hyphens. Add one `tag:` line for each index label in the title. Follow each label with a short description of the feature. Give the source on the `source:` line and include a link for online sources.
 
 After the image, use the following syntax:
 
@@ -57,11 +60,11 @@ There must be the same number of tag lines as there are index labels in the titl
 
 Descriptions should be short and succinct, like titles. They should indicate what the image illustrates.
 
-### Other stuff
+### After submission
 
 You can add descriptive text in comments below, if really needed.  It's also helpful to provide a text transcription of the content in the image for those who want to create tests, so that they can copy and paste the text.
 
-You won't be able to add github labels. They will be applied for you. And you shouldn't need to use pull requests.
+A W3C staff member will review the submission and may edit the title or body. If accepted, they will apply the GitHub labels that make the sample discoverable in the Visual Index.
 
 **Note:** This compilation is made available under the [Software and Document License](http://www.w3.org/Consortium/Legal/copyright-software). W3C makes no copyright assertions about the status of user-contributed images.
 
