@@ -8,7 +8,9 @@ Use the **[Visual Index](https://w3c.github.io/type-samples/)**, or just work di
 
 
 ## How to submit an image
-Open a [Submit a sample issue](https://github.com/w3c/type-samples/issues/new?template=submit-a-sample.md) for each image. No pull request is needed.
+In the [Visual Index](https://w3c.github.io/type-samples/), select **submit a sample**. Choose the script, enter a language tag, describe each feature and give the source. Select **Continue to GitHub** to open a draft with the title and metadata filled in. Replace the first line of the issue body with one image, keep the metadata below it and submit the issue.
+
+To fill in the title and metadata manually, open a [Submit a sample issue](https://github.com/w3c/type-samples/issues/new?template=submit-a-sample.md) for each image. No pull request is needed.
 
 By submitting an image you indicate that you agree to be bound by the stipulations in [CONTRIBUTING.md](https://github.com/w3c/type-samples/blob/gh-pages/CONTRIBUTING.md). The repo is moderated.  If an image submission is accepted, the moderator will add the labels that make the issue visible in the index, but may edit the title and body text you provided before doing so.
 

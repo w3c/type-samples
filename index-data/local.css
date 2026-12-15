@@ -137,3 +137,67 @@ td {
   background: linear-gradient(135deg, #4a64f0, #3844d8);
   box-shadow: 0 18px 42px -22px rgba(38, 55, 145, 0.75), 0 12px 28px -18px rgba(18, 30, 92, 0.6);
 }
+#sample-dialog {
+	width: min(35rem, 90vw);
+	max-height: 90vh;
+	box-sizing: border-box;
+	border: 0;
+	border-radius: 1rem;
+	padding: clamp(1rem, 4vw, 2rem);
+	color: #142046;
+	background: white;
+	font: 1rem/1.45 system-ui, sans-serif;
+}
+#sample-dialog::backdrop { background: rgb(20 32 70 / 50%); }
+#sample-dialog header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 1.35rem;
+}
+#sample-dialog p { margin: 1rem 0; }
+#sample-dialog .sample-fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+	gap: 0 1rem;
+}
+#sample-dialog fieldset {
+	min-width: 0;
+	margin: 1rem 0 .5rem;
+	padding: .75rem 1rem;
+	border: 1px solid #bbc7df;
+	border-radius: .75rem;
+	background: #f5f7ff;
+}
+#sample-dialog legend { font-weight: bold; }
+#sample-dialog label { display: block; font-weight: 600; min-width: 0; }
+#sample-source-label { margin-top: 1rem; }
+#sample-dialog :is(input, select) {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin: .25rem 0 .6rem;
+	border: 1px solid #7887a6;
+	border-radius: .4rem;
+	background: white;
+	color: inherit;
+	padding: .55rem;
+	font: 400 1rem/1.4 system-ui, sans-serif;
+}
+#sample-dialog button {
+	border: none;
+	border-radius: .5rem;
+	background: transparent;
+	color: #253dba;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	padding: .35rem .5rem;
+}
+#sample-dialog button:hover { text-decoration: underline; }
+#sample-dialog button[type=submit] {
+	background: #253dba;
+	color: white;
+	padding: .75rem 1rem;
+	width: 100%;
+}
