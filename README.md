@@ -4,11 +4,11 @@ A place to find and contribute examples of typographic features in text, especia
 **Please do not use the issues in this repo to discuss typographic features.** Each issue should just be a referenceable storage location for one image. Any comments below that image and its metadata should only refer to the image itself (eg. suitability, clarification, etc), and not lead to a general discussion about the feature illustrated. Those discussions should be moved elsewhere.
 
 ## How to find a sample
-Use the **[Visual Index](https://w3c.github.io/type-samples/)**, or just work directly with [the GitHub issues list](https://github.com/w3c/type-samples/issues), applying appropriate labels to filter the items.
+Use the **[Visual Index](https://www.w3.org/International/type-samples/)**, or just work directly with [the GitHub issues list](https://github.com/w3c/type-samples/issues), applying appropriate labels to filter the items.
 
 
 ## How to submit an image
-In the [Visual Index](https://w3c.github.io/type-samples/), select **submit a sample**. Choose the script, enter a language tag, describe each feature and give the source. Select **Continue to GitHub** to open a draft with the title and metadata filled in. Replace the first line of the issue body with one image, keep the metadata below it and submit the issue.
+In the [Visual Index](https://www.w3.org/International/type-samples/), select **submit a sample**. Choose the script, enter a language tag, describe each feature and give the source. Select **Continue to GitHub** to open a draft with the title and metadata filled in. Replace the first line of the issue body with one image, keep the metadata below it and submit the issue.
 
 To fill in the title and metadata manually, open a [Submit a sample issue](https://github.com/w3c/type-samples/issues/new?template=submit-a-sample.md) for each image. No pull request is needed.
 
