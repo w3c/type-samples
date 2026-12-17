@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贡献者</title>
+<meta name="description" content="了解排版案例索引的贡献者。">
+<link rel="alternate" hreflang="en" href="contributors.html">
+<script src="index-data/translations.js"></script>
+<script src="index-data/contributors.js"></script>
+<script src="https://w3c.github.io/i18n-drafts/javascript/doc-structure/article-dt.js"></script>
+<script src="https://w3c.github.io/i18n-drafts/javascript/boilerplate-text/boilerplate-zh-hans.js"></script>
+<script src="https://w3c.github.io/i18n-drafts/javascript/doc-structure/sitepage-2022.js"></script>
+<script src="https://w3c.github.io/i18n-drafts/javascript/articletoc-2022.js"></script>
+<link rel="stylesheet" href="https://w3c.github.io/i18n-drafts/style/sitepage-2022.css">
+<link rel="stylesheet" href="index-data/local.css">
+<script defer src="index-data/filter-options.js"></script>
+<script defer src="index-data/submission.js"></script>
+</head>
+
+<body class="contributors-page">
+<header>
+  <nav id="mainNavigation"></nav>
+  <script>document.getElementById('mainNavigation').innerHTML = mainNavigation</script>
+</header>
+<main>
+<h1>贡献者</h1>
+<p>感谢每一位为<a href="index.zh-hans.html">排版案例索引</a>提供实例的贡献者。</p>
+
+<p id="contributor-status" role="status"></p>
+<noscript><p>请启用 JavaScript 查看贡献者名单，或<a href="https://github.com/w3c/type-samples/issues">前往 GitHub 浏览议题</a>。</p></noscript>
+<dl id="contributors"></dl>
+
+<p>你也有想分享的实例吗？欢迎<strong><a id="submit-sample" href="https://github.com/w3c/type-samples/issues/new?template=submit-a-sample.md">提交排版案例</a></strong>。</p>
+</main>
+<footer id="thefooter"></footer>
+<script>document.getElementById('thefooter').innerHTML = g.bottomOfPage</script>
+<script>completePage()</script>
+</body>
+</html>
