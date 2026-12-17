@@ -6,6 +6,8 @@ A place to find and contribute examples of typographic features in text, especia
 ## How to find a sample
 Use the **[Visual Index](https://www.w3.org/International/type-samples/)**, or just work directly with [the GitHub issues list](https://github.com/w3c/type-samples/issues), applying appropriate labels to filter the items.
 
+The [Contributors page](https://www.w3.org/International/type-samples/contributors.html) groups samples by the GitHub user who opened each issue.
+
 
 ## How to submit an image
 In the [Visual Index](https://www.w3.org/International/type-samples/), select **submit a sample**. Choose the script, enter a language tag, describe each feature and give the source. Select **Continue to GitHub** to open a draft with the title and metadata filled in. Replace the first line of the issue body with one image, keep the metadata below it and submit the issue.
