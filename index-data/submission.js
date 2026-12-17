@@ -81,7 +81,7 @@ function setupSampleSubmission() {
 		row.innerHTML = `
 			<legend></legend>
 			<label>${t('Topic', '主题')}<select required></select></label>
-			<label>${t('Short description', '简短描述')}<input required pattern=".*\\S.*" dir="auto" placeholder="${t('What does the image illustrate?', '图片展示了什么排版特征？')}"></label>
+			<label>${t('Short description', '简短描述（英文）')}<input required pattern=".*\\S.*" dir="auto" placeholder="${t('What does the image illustrate?', '图片展示了什么排版特征？（英文）')}"></label>
 			<button type="button">${t('Remove', '移除')}</button>`
 		const select = row.querySelector('select')
 		appendFilterOptions(select, typeSampleFilters.topics, locale)
