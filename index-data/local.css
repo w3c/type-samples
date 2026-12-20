@@ -201,3 +201,31 @@ td {
 	padding: .75rem 1rem;
 	width: 100%;
 }
+
+@media (max-width: 767px) {
+	.directory { width: auto; }
+	#selectors select {
+		box-sizing: border-box;
+		margin-block: .375rem 0;
+		padding: .75rem;
+		font-size: 1rem;
+		-webkit-appearance: menulist;
+		appearance: auto;
+		background-image: none;
+	}
+	#selectors select:is(:hover, :disabled) {
+		background-image: none;
+	}
+	#selectors #go button {
+		width: 100%;
+		padding: .85rem;
+	}
+	#sample-dialog {
+		max-height: 90dvh;
+		overflow-wrap: anywhere;
+	}
+	#sample-dialog #sample-close {
+		min-width: 44px;
+		min-height: 44px;
+	}
+}
