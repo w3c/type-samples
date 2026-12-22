@@ -3,7 +3,7 @@ function sampleIssueURL(template, script, language, features, source) {
 	const labels = features.map(feature => feature.topic)
 	url.searchParams.set('title', script + ' ' + language + ': ' + labels.join(' '))
 	url.searchParams.set('body', [
-		'<!-- Replace this line with one image / 请将此行替换为一张图片 -->',
+		'<!-- Replace this line with one image / 请将此行替换为一张图片 / この行を画像1枚に置き換えてください -->',
 		'',
 		'---',
 		...features.map(feature => 'tag: ' + feature.topic + ' ' + feature.description.trim()),
@@ -19,31 +19,31 @@ function setupSampleSubmission() {
 	if (!link || !dialog.showModal) return
 
 	const locale = document.documentElement.lang.toLowerCase()
-	const t = (en, zh) => locale === 'zh-hans' ? zh : en
+	const t = (en, zh, ja) => locale === 'zh-hans' ? zh : locale === 'ja' ? ja : en
 	dialog.id = 'sample-dialog'
 	dialog.setAttribute('aria-labelledby', 'sample-heading')
 	dialog.innerHTML = `
 		<form>
 			<header>
-				<strong id="sample-heading">${t('Submit a sample', '提交排版案例')}</strong>
-				<button type="button" id="sample-close" aria-label="${t('Close', '关闭')}">×</button>
+				<strong id="sample-heading">${t('Submit a sample', '提交排版案例', '組版サンプルを投稿')}</strong>
+				<button type="button" id="sample-close" aria-label="${t('Close', '关闭', '閉じる')}">×</button>
 			</header>
-			<p>${t('Describe one image here. On GitHub, replace the first line with your image and submit the issue for review.', '请在此描述一张图片。前往 GitHub 后，将正文第一行替换为图片，再提交议题以供审核。')}</p>
+			<p>${t('Describe one image here. On GitHub, replace the first line with your image and submit the issue for review.', '请在此描述一张图片。前往 GitHub 后，将正文第一行替换为图片，再提交议题以供审核。', 'ここでは画像1枚について説明を入力します。GitHubに移動したら、本文の1行目を画像に置き換えてから、レビュー用のissueとして投稿してください。')}</p>
 			<div class="sample-fields">
-				<label>${t('Script', '文种')}<select required id="sample-script"></select></label>
-				<label>${t('Language tag', '语言标签')}<input required id="sample-language" list="sample-languages" placeholder="he, zh-Hans, …" autocapitalize="none" spellcheck="false"></label>
+				<label>${t('Script', '文种', '文字体系')}<select required id="sample-script"></select></label>
+				<label>${t('Language tag', '语言标签', '言語タグ')}<input required id="sample-language" list="sample-languages" placeholder="he, zh-Hans, …" autocapitalize="none" spellcheck="false"></label>
 			</div>
 			<datalist id="sample-languages"></datalist>
-			<a href="https://r12a.github.io/app-subtags/" target="_blank" rel="noopener">${t('Look up a language tag', '查询语言标签')}</a>
+			<a href="https://r12a.github.io/app-subtags/" target="_blank" rel="noopener">${t('Look up a language tag', '查询语言标签', '言語タグを調べる')}</a>
 			<div id="sample-features"></div>
-			<button type="button" id="sample-add">${t('+ Add another feature', '＋ 添加其他排版特征')}</button>
-			<label id="sample-source-label">${t('Source', '出处')}
-				<input required pattern=".*\\S.*" id="sample-source" dir="auto" placeholder="${t('Publication, page and date, or website and URL', '出版物、页码和日期，或网站名称和链接')}">
+			<button type="button" id="sample-add">${t('+ Add another feature', '＋ 添加其他排版特征', '＋組版上の特徴を追加')}</button>
+			<label id="sample-source-label">${t('Source', '出处', '出典')}
+				<input required pattern=".*\\S.*" id="sample-source" dir="auto" placeholder="${t('Publication, page and date, or website and URL', '出版物、页码和日期，或网站名称和链接', '出版物名・ページ・日付、またはウェブサイト名とURL')}">
 			</label>
-			<p>${t('For third-party material, crop to the relevant excerpt.', '使用第三方材料时，请仅截取相关部分。')}
-				<a href="https://github.com/w3c/type-samples/blob/gh-pages/CONTRIBUTING.md" target="_blank" rel="noopener">${t('Contribution terms', '贡献条款')}</a>
+			<p>${t('For third-party material, crop to the relevant excerpt.', '使用第三方材料时，请仅截取相关部分。', '第三者の資料を使う場合は、該当する部分だけを切り抜いてください。')}
+				<a href="https://github.com/w3c/type-samples/blob/gh-pages/CONTRIBUTING.md" target="_blank" rel="noopener">${t('Contribution terms', '贡献条款', '投稿の条件')}</a>
 			</p>
-			<button type="submit">${t('Continue to GitHub', '前往 GitHub')} →</button>
+			<button type="submit">${t('Continue to GitHub', '前往 GitHub', 'GitHubへ進む')} →</button>
 		</form>`
 
 	const find = selector => dialog.querySelector(selector)
@@ -52,7 +52,7 @@ function setupSampleSubmission() {
 	const rows = find('#sample-features')
 	const add = find('#sample-add')
 	appendFilterOptions(script, typeSampleFilters.script, locale)
-	script.options[0].text = t('Choose a script', '选择文种')
+	script.options[0].text = t('Choose a script', '选择文种', '文字体系を選択')
 
 	// Suggest common tags while allowing languages outside this list.
 	if (Intl.DisplayNames) {
@@ -67,7 +67,7 @@ function setupSampleSubmission() {
 		const selected = new Set(selects.map(select => select.value))
 		selects.forEach((select, index) => {
 			const row = select.closest('fieldset')
-			row.querySelector('legend').textContent = t('Feature ', '排版特征 ') + (index + 1)
+			row.querySelector('legend').textContent = t('Feature ', '排版特征 ', '組版上の特徴') + (index + 1)
 			row.querySelector('button').hidden = selects.length === 1
 			for (const option of select.options) {
 				option.disabled = !!option.value && option.value !== select.value && selected.has(option.value)
@@ -80,12 +80,12 @@ function setupSampleSubmission() {
 		const row = document.createElement('fieldset')
 		row.innerHTML = `
 			<legend></legend>
-			<label>${t('Topic', '主题')}<select required></select></label>
-			<label>${t('Short description', '简短描述（英文）')}<input required pattern=".*\\S.*" dir="auto" placeholder="${t('What does the image illustrate?', '图片展示了什么排版特征？（英文）')}"></label>
-			<button type="button">${t('Remove', '移除')}</button>`
+			<label>${t('Topic', '主题', 'トピック')}<select required></select></label>
+			<label>${t('Short description', '简短描述（英文）', '短い説明（英語）')}<input required pattern=".*\\S.*" dir="auto" placeholder="${t('What does the image illustrate?', '图片展示了什么排版特征？（英文）', '画像が示す組版上の特徴（英語で）')}"></label>
+			<button type="button">${t('Remove', '移除', '削除')}</button>`
 		const select = row.querySelector('select')
 		appendFilterOptions(select, typeSampleFilters.topics, locale)
-		select.options[0].text = t('Choose a topic', '选择主题')
+		select.options[0].text = t('Choose a topic', '选择主题', 'トピックを選択')
 		select.onchange = updateFeatures
 		row.querySelector('button').onclick = () => {
 			row.remove()
@@ -106,7 +106,7 @@ function setupSampleSubmission() {
 		try {
 			tag = Intl.getCanonicalLocales(language.value.trim())[0]
 		} catch {
-			language.setCustomValidity(t('Enter a language tag such as he or zh-Hans.', '请输入语言标签，例如 he 或 zh-Hans。'))
+			language.setCustomValidity(t('Enter a language tag such as he or zh-Hans.', '请输入语言标签，例如 he 或 zh-Hans。', 'heやzh-Hansのような言語タグを入力してください。'))
 			language.reportValidity()
 			return
 		}
