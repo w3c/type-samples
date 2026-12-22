@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組版サンプル索引</title>
+<meta name="description" content="さまざまな文字体系、とくにラテン文字以外の文字体系における組版の実例を探したり、投稿したりできるページです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="W3C Internationalization">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="組版サンプル索引">
+<meta property="og:description" content="世界各地の組版の実例を、ラテン文字以外の文字体系を中心に探せます。文字体系や組版上の特徴で絞り込めるほか、見つけた実例を投稿することもできます。">
+<meta property="og:url" content="https://www.w3.org/International/type-samples/index.ja.html">
+<meta property="og:image" content="https://www.w3.org/International/type-samples/index-data/type-samples.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="「Type samples」と「排版案例」の文字を、12の文字体系の文字が上下に囲んでいる。">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>
+var f = { }
+
+// AUTHORS should fill in these assignments:
+f.directory = 'i18n-wg/repostatus/'+'/'; // the path to this file, not including /International or the file name
+f.filename = 'index'; // the file name WITHOUT extensions
+f.authors = 'Richard Ishida, W3C'; // author(s) and affiliations
+f.previousauthors = ''; // as above
+f.modifiers = ''; // people making substantive changes, and their affiliation
+f.searchString = 'type-samples'; // blog search string - usually the filename without extensions
+f.firstPubDate = '2016-03-16'; // date of the first publication of the document (after review)
+f.lastSubstUpdate = { date:'2016-07-15', time:'07:18'}  // date and time of latest substantive changes to this document
+f.status = 'notreviewed';  // should be one of draft, review, published, notreviewed or obsolete
+f.path = 'https://www.w3.org/International/type-samples/' // what you need to prepend to a URL to get to the /International directory
+f.translationPaths = { en: 'index.html' }
+
+// AUTHORS AND TRANSLATORS should fill in these assignments:
+f.thisVersion = { date:'2026-12-20', time:'21:30'} // date and time of latest edits to this document/translation
+f.contributors = ''; // people providing useful contributions or feedback during review or at other times
+// also make sure that the lang attribute on the html tag is correct!
+
+// TRANSLATORS should fill in these assignments:
+f.translators = 'Claude Opus 5.5, Anthropic'; // translator(s) and their affiliation - a elements allowed, but use double quotes for attributes
+
+f.breadcrumb = 'characters';
+
+f.additionalLinks = ''
+</script>
+<script src="index-data/translations.js"> </script>
+<script src="index-data/filter-options.js"> </script>
+<script src="https://w3c.github.io/i18n-drafts/javascript/doc-structure/article-dt.js"> </script>
+<script src="https://w3c.github.io/i18n-drafts/javascript/boilerplate-text/boilerplate-ja.js"></script><!--TRANSLATORS must change -en to the subtag for their language!-->
+<script src="https://w3c.github.io/i18n-drafts/javascript/doc-structure/sitepage-2022.js"> </script>
+<script src="https://w3c.github.io/i18n-drafts/javascript/articletoc-2022.js"></script>
+<link rel="stylesheet" href="https://w3c.github.io/i18n-drafts/style/sitepage-2022.css" />
+<link rel="stylesheet" href="index-data/local.css">
+<link rel="copyright" href="#copyright">
+<style>
+#toclocation { display: none; }
+.sampleContainer { margin-inline-start: 7.5%; margin-inline-end: 30%; }
+</style>
+</head>
+
+<body>
+<header>
+  <nav id="mainNavigation"></nav>
+  <script>document.getElementById('mainNavigation').innerHTML = mainNavigation</script> 
+</header>
+<div class="content">
+<h1>組版サンプル</h1>
+
+
+<p>このページでは、フィルターを使って<a href="https://github.com/w3c/type-samples/issues">type-samplesのGitHubリポジトリ</a>から項目を探せます。<strong><a id="submit-sample" href="https://github.com/w3c/type-samples/issues/new?template=submit-a-sample.md">組版サンプルを投稿</a></strong>することもできます。</p>
+
+<script defer src="index-data/submission.js"></script>
+
+<div id="content">
+
+<div id="selectors">
+<p>該当するラベルを選んでから、<samp>GO</samp>を押してください。</p>
+
+
+<p><label for="topics"><strong>トピックで絞り込む</strong></label>
+<select id="topics">
+</select>
+</p>
+
+
+
+
+
+
+<p><label for="script"><strong>文字体系で絞り込む</strong></label>
+<select id="script">
+</select>
+</p>
+
+
+
+<p id="go"><button onClick="
+    script = '';
+    topic = '';
+    if (document.getElementById('script').value !== '') script='+label%3As%3A'+document.getElementById('script').value;
+    if (document.getElementById('topics').value !== '') topic='+label%3Ai%3A'+document.getElementById('topics').value;
+    url = `https://github.com/w3c/type-samples/issues?q=is%3Aissue+is%3Aopen${ topic }${ script }`;
+    resultwindow = window.open(url, 'resultwindow'); resultwindow.focus()">GO</button></p>
+</div>
+
+
+
+
+<footer id="thefooter"></footer>
+<script>document.getElementById('thefooter').innerHTML = g.bottomOfPage</script> 
+<script>completePage()</script>
+
+</div>
+</div>
+</body>
+</html>
